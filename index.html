@@ -8,25 +8,27 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Fragment+Mono:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:      #f5f2ed;
-  --bg2:     #ede9e2;
-  --ink:     #111009;
-  --ink2:    #3a3830;
-  --muted:   #9a9488;
-  --accent:  #c84b2f;
-  --border:  #d8d3ca;
-  --white:   #faf8f5;
+  --bg:      #050505;
+  --bg2:     #0d0d10;
+  --ink:     #f4f4f5;
+  --ink2:    #a1a1aa;
+  --muted:   #52525b;
+  --accent:  #ff5c35;
+  --border:  #18181b;
+  --white:   #09090b;
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 body {
-  background: var(--bg);
+  background: radial-gradient(circle at 50% 0%, #16151a 0%, var(--bg) 70%) no-repeat;
+  background-color: var(--bg);
   color: var(--ink);
   font-family: 'Fragment Mono', monospace;
   overflow-x: hidden;
   cursor: none;
+  min-height: 100vh;
 }
 
 /* CURSOR */
@@ -36,7 +38,6 @@ body {
   pointer-events: none; z-index: 9999;
   transform: translate(-50%,-50%);
   transition: transform 0.08s, background 0.2s;
-  mix-blend-mode: multiply;
 }
 .cursor-ring {
   position: fixed; width: 32px; height: 32px;
@@ -45,16 +46,16 @@ body {
   transform: translate(-50%,-50%);
   transition: all 0.18s ease; opacity: 0.5;
 }
-body:has(a:hover) .cursor { transform: translate(-50%,-50%) scale(3); background: var(--ink); }
-body:has(a:hover) .cursor-ring { width: 52px; height: 52px; border-color: var(--ink); opacity: 0.2; }
+body:has(a:hover) .cursor { transform: translate(-50%,-50%) scale(3); background: var(--accent); opacity: 0.15; }
+body:has(a:hover) .cursor-ring { width: 52px; height: 52px; border-color: var(--accent); opacity: 0.8; }
 
 /* NAV */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
   display: flex; justify-content: space-between; align-items: center;
   padding: 22px 56px;
-  background: rgba(245,242,237,0.93);
-  backdrop-filter: blur(14px);
+  background: rgba(5, 5, 5, 0.75);
+  backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
 }
 .nav-logo {
@@ -150,14 +151,14 @@ nav {
 
 /* TICKER */
 .ticker {
-  overflow: hidden; padding: 11px 0; background: var(--ink);
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  overflow: hidden; padding: 11px 0; background: var(--bg2);
+  border-bottom: 1px solid var(--border);
 }
 .ticker-inner { display: flex; animation: ticker 24s linear infinite; white-space: nowrap; }
 .ticker-item {
   font-family: 'Fragment Mono', monospace;
   font-size: 0.6rem; letter-spacing: 0.12em;
-  text-transform: uppercase; color: rgba(245,242,237,0.55); padding: 0 32px;
+  text-transform: uppercase; color: rgba(244, 244, 245, 0.6); padding: 0 32px;
 }
 .ticker-sep { color: var(--accent) !important; }
 
@@ -216,11 +217,11 @@ nav {
 .skill-card:hover::after { transform: scaleY(1); }
 .skill-num {
   font-family: 'Playfair Display', serif;
-  font-size: 3.5rem; font-weight: 900; color: var(--bg2);
+  font-size: 3.5rem; font-weight: 900; color: rgba(255, 255, 255, 0.03);
   position: absolute; top: 10px; right: 18px;
   line-height: 1; letter-spacing: -0.04em; transition: color 0.3s; user-select: none;
 }
-.skill-card:hover .skill-num { color: rgba(200,75,47,0.1); }
+.skill-card:hover .skill-num { color: rgba(255, 90, 54, 0.08); }
 .skill-icon-txt { font-size: 1.5rem; margin-bottom: 14px; display: block; }
 .skill-name {
   font-family: 'Playfair Display', serif;
@@ -256,10 +257,10 @@ nav {
 }
 .proj-num-bg {
   font-family: 'Playfair Display', serif;
-  font-weight: 900; font-size: 2.8rem; color: var(--bg2);
+  font-weight: 900; font-size: 2.8rem; color: rgba(255, 255, 255, 0.03);
   line-height: 1; letter-spacing: -0.04em; transition: color 0.3s; user-select: none;
 }
-.project-row:hover .proj-num-bg { color: rgba(200,75,47,0.12); }
+.project-row:hover .proj-num-bg { color: rgba(255, 90, 54, 0.08); }
 .proj-info { padding: 36px 40px; border-right: 1px solid var(--border); }
 .proj-name {
   font-family: 'Playfair Display', serif;
@@ -329,7 +330,7 @@ nav {
   padding: 6px 14px; border: 1px solid var(--border); color: var(--ink2);
   transition: all 0.2s; cursor: default;
 }
-.tool-pill:hover { border-color: var(--accent); color: var(--accent); background: rgba(200,75,47,0.04); }
+.tool-pill:hover { border-color: var(--accent); color: var(--accent); background: rgba(255, 90, 54, 0.06); }
 
 /* EDUCATION */
 #education {
@@ -699,12 +700,12 @@ inner.innerHTML=html+html;
     pts.push({gx:i,gy:j,phase:Math.random()*Math.PI*2,amp:Math.random()*5+1.5});
   (function render(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.fillStyle='#ede9e2'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#09090b'; ctx.fillRect(0,0,canvas.width,canvas.height);
     t+=0.011;
     const cw=canvas.width, ch=canvas.height;
     const mx2=cw/(cols-1), my2=ch/(rows-1);
     // draw faint grid lines
-    ctx.strokeStyle='rgba(216,211,202,0.5)'; ctx.lineWidth=0.5;
+    ctx.strokeStyle='rgba(255,255,255,0.03)'; ctx.lineWidth=0.5;
     for(let i=0;i<cols;i++){ctx.beginPath();ctx.moveTo(i*mx2,0);ctx.lineTo(i*mx2,ch);ctx.stroke();}
     for(let j=0;j<rows;j++){ctx.beginPath();ctx.moveTo(0,j*my2);ctx.lineTo(cw,j*my2);ctx.stroke();}
     // draw animated dots
@@ -715,7 +716,7 @@ inner.innerHTML=html+html;
       const bright=(Math.sin(t*1.1+p.phase)+1)/2;
       const size=1.2+bright*2;
       ctx.beginPath(); ctx.arc(x,y,size,0,Math.PI*2);
-      ctx.fillStyle= bright>0.6 ? `rgba(200,75,47,${0.4+bright*0.5})` : `rgba(154,148,136,${0.2+bright*0.25})`;
+      ctx.fillStyle= bright>0.6 ? `rgba(255,92,53,${0.35+bright*0.5})` : `rgba(113,113,122,${0.1+bright*0.15})`;
       ctx.fill();
     });
     requestAnimationFrame(render);
